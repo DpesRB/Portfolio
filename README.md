@@ -1,3 +1,3 @@
 # Portfolio
 
-Portfolio of Dipesh Ranabhat, 
+Portfolio of Dipesh Ranabhat
