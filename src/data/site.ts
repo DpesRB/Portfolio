@@ -26,11 +26,49 @@ export const places = [
   { name: 'Bhairahawa', x: 419.3, y: 409.9, side: 'left', text: "A LoRa remote for the airport's bird-scaring system, tested at 1.5 km.", link: '/projects/lora-airport-remote/' },
 ];
 
+export const digitalWorks = [
+  {
+    title: 'Project management system',
+    client: 'Shanti Engineering',
+    url: 'http://task.shantiengg.com.np',
+    text: 'A full-stack platform that keeps the company\'s project records in one place, together with inventory, item tracking, purchases, expenses and receipts.',
+    stack: ['Node.js', 'JavaScript', 'MariaDB', 'cPanel'],
+  },
+  {
+    title: 'Blossom online store',
+    client: 'Blossom Nepal',
+    url: 'https://samagosain.com.np',
+    text: 'An ethnic wear store with its own admin dashboard for managing inventory, the homepage slideshow and customer inquiries.',
+    stack: ['Next.js', 'Supabase', 'Vercel'],
+  },
+  {
+    title: 'Fuel monitoring dashboard',
+    client: 'Shanti Engineering',
+    url: 'http://oil.shantiengg.com.np',
+    text: 'The web side of the fuel level monitoring project. It receives the sensor readings and displays them live, around the clock.',
+    stack: ['PHP', 'HTML', 'SQL database', 'cPanel'],
+  },
+  {
+    title: 'Corporate website',
+    client: 'Shanti Engineering',
+    url: 'https://shantiengg.com.np',
+    text: 'The company\'s official website, presenting its metal fabrication and IoT automation work.',
+    stack: ['WordPress', 'HTML', 'CSS', 'JavaScript'],
+  },
+  {
+    title: 'This portfolio',
+    client: 'Personal project',
+    url: 'https://www.ranabhatdipesh.com.np',
+    text: 'The site you are looking at, where I collect my embedded, web and software projects.',
+    stack: ['Astro', 'CSS', 'JavaScript', 'Vercel'],
+  },
+];
+
 export const skills = [
   { group: 'Hardware', icon: 'M14 14h20v20H14zM20 14V6M28 14V6M20 42v-8M28 42v-8M14 20H6M14 28H6M42 20h-8M42 28h-8', items: ['PCB design in EasyEDA', 'SMD and through-hole soldering', 'Fault tracing with oscilloscope and multimeter', 'On-site wiring and installation'] },
   { group: 'Firmware', icon: 'M16 14L6 24l10 10M32 14l10 10-10 10M27 9l-6 30', items: ['Embedded C', 'STM32, ESP32 and WT32', 'Arduino IDE', 'Tasmota'] },
   { group: 'Communication', icon: 'M24 26v16M18 42h12M24 22a2 2 0 1 0 0 .1M16 30a11 11 0 0 1 0-16M32 14a11 11 0 0 1 0 16M10 36a19 19 0 0 1 0-28M38 8a19 19 0 0 1 0 28', items: ['RS485 and Modbus', 'Ethernet', 'LoRa', 'MQTT', 'Bluetooth', '4G and GPS modules'] },
-  { group: 'Software', icon: 'M6 9h36v30H6zM6 18h36M12 13.5h.1M18 13.5h.1M14 25l5 4-5 4M24 33h9', items: ['Python (coursework)', 'HTML, CSS and JavaScript', 'WordPress'] },
+  { group: 'Software', icon: 'M6 9h36v30H6zM6 18h36M12 13.5h.1M18 13.5h.1M14 25l5 4-5 4M24 33h9', items: ['HTML, CSS and JavaScript', 'Node.js and PHP', 'Next.js', 'MariaDB and Supabase', 'WordPress', 'Python (coursework)'] },
 ];
 
 export const jobs = [
@@ -42,7 +80,7 @@ export const jobs = [
       'Built and deployed 12 networked traffic controllers, and a LoRa remote now in use at an international airport.',
       'Design, assemble and fault-trace custom PCBs at component level.',
       'Installed automated gates and smart locks (Tuya Smart, TT Lock) for more than 30 homes and businesses.',
-      'Built the company website, shantiengg.com.np.',
+      'Built the company website, its project management system and its fuel monitoring dashboard.',
     ],
   },
   {

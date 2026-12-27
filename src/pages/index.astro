@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NepalBoard from '../components/NepalBoard.astro';
 import Chain from '../components/Chain.astro';
-import { person, social, skills, jobs, education, certificates } from '../data/site';
+import { person, social, skills, jobs, education, certificates, digitalWorks } from '../data/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const main = projects.slice(0, 5);
@@ -49,6 +49,22 @@ const earlier = projects.slice(5);
     {earlier.map(({ id, data }) => (
       <p class="earlier">From my university days: <a href={`/projects/${id}/`}>{data.title}</a></p>
     ))}
+  </section>
+
+  <section id="digital-works" class="wrap">
+    <h2>Digital works</h2>
+    <p class="lead">Beyond embedded systems and IoT, I build websites and web platforms for businesses.</p>
+    <div class="sites">
+      {digitalWorks.map((w) => (
+        <a class="site rise" href={w.url}>
+          <span class="bar"><i></i><i></i><i></i><span>{new URL(w.url).hostname.replace('www.', '')}</span></span>
+          <h3>{w.title}</h3>
+          <p class="meta">{w.client}</p>
+          <p>{w.text}</p>
+          <ul aria-label="Built with">{w.stack.map((t) => <li>{t}</li>)}</ul>
+        </a>
+      ))}
+    </div>
   </section>
 
   <section class="wrap">
@@ -158,6 +174,19 @@ const earlier = projects.slice(5);
   .layer a::after { content: ''; position: absolute; inset: 0; }
   .earlier { margin: 32px 0 0; color: var(--soft); }
 
+  .lead { font-size: 18px; color: var(--soft); margin: 18px 0 0; }
+  .sites { display: grid; gap: 28px; margin-top: 44px; }
+  .site { display: flex; flex-direction: column; padding: 0 28px 28px; overflow: hidden; border: 2px solid var(--panel-2); border-radius: var(--round); background: var(--panel); color: #fff; text-decoration: none; transition: border-color 0.4s, translate 0.4s; }
+  .site:hover, .site:focus-visible { border-color: var(--accent); translate: 0 -8px; }
+  .bar { display: flex; align-items: center; gap: 7px; margin: 0 -28px 24px; padding: 13px 18px; background: var(--panel-2); font-size: 14px; transition: background 0.4s; }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #777; transition: background 0.4s; }
+  .bar span { margin-left: 10px; font-weight: 500; overflow-wrap: anywhere; }
+  .site:hover .bar, .site:focus-visible .bar { background: var(--accent); }
+  .site:hover .bar i { background: var(--gold); }
+  .site p { margin: 6px 0 0; }
+  .site p:not(.meta) { margin: 14px 0 22px; color: var(--soft); }
+  .site ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: auto 0 0; padding: 0; color: var(--gold); font-size: 14px; font-weight: 600; }
+
   .groups { display: grid; gap: 28px; margin-top: 44px; }
   .groups > div { background: var(--panel-2); padding: 34px 30px; border-radius: var(--round); transition: background 0.5s, translate 0.5s; }
   .groups > div:hover { background: var(--accent); translate: 0 -10px; }
@@ -196,6 +225,9 @@ const earlier = projects.slice(5);
   @media (min-width: 760px) {
     .cards { grid-template-columns: 1fr 1fr; }
     .wide { grid-column: 1 / -1; }
+    .sites { grid-template-columns: repeat(6, 1fr); }
+    .site { grid-column: span 2; }
+    .site:nth-child(-n + 2) { grid-column: span 3; }
     .split, .contact .wrap { grid-template-columns: 1fr 1fr; }
     .certs { grid-template-columns: repeat(3, 1fr); }
   }

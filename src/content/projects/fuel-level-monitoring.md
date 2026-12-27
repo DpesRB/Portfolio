@@ -11,6 +11,7 @@ chain:
   - { part: Cloud dashboard }
 stack: [WT32, RS485, Modbus, Hydrostatic sensor, Embedded C, Web dashboard]
 links:
+  - { label: Open the dashboard, href: "http://oil.shantiengg.com.np" }
   - { label: See the post on LinkedIn, href: "https://lnkd.in/p/gCv8Q2Cj" }
 ---
 
@@ -20,7 +21,7 @@ The petrol pump needed to know how much fuel is in its tank at any moment, witho
 
 ## How it works
 
-A hydrostatic sensor measures the fuel level from the pressure at the bottom of the tank. A WT32 reads it using Modbus over an RS485 line and sends each reading to a cloud server. The level then shows up live on a web dashboard.
+A hydrostatic sensor measures the fuel level from the pressure at the bottom of the tank. A WT32 reads it using Modbus over an RS485 line and sends each reading to a cloud server. The level then shows up live on a web dashboard, which I built with PHP and a relational database.
 
 ## What I did
 
