@@ -11,15 +11,9 @@ chain:
   - { part: ESP32 receiver, via: Output }
   - { part: Bird-scaring system }
 stack: [ESP32, "Ra-02 (SX1278) LoRa", TP4056 charger, MT3608 boost converter, Embedded C, Custom PCB]
-cover: ../../assets/lora-board.jpg
-coverAlt: The remote's circuit board held in a hand, with an ESP32 module soldered on top
-photos:
-  - src: ../../assets/lora-remote-open.jpg
-    alt: The open remote, showing its antenna, four red buttons, LoRa module, charging board and battery
-    caption: The remote with its cover off. From the top are the antenna, status LED, four buttons, LoRa module, USB-C charger and battery.
-  - src: ../../assets/lora-board.jpg
-    alt: The remote's circuit board held in a hand, with an ESP32 module soldered on top
-    caption: The other side of the board, with the ESP32 and the boost converter below it.
+captions:
+  1-board.jpg: The remote's circuit board, with the ESP32 on top and the boost converter below it.
+  2-inside.jpg: The remote with its cover off. From the top are the antenna, status LED, four buttons, LoRa module, USB-C charger and battery.
 links:
   - { label: See the post on LinkedIn, href: "https://lnkd.in/p/ghMhcxG6" }
 ---

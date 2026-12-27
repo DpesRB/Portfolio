@@ -10,12 +10,8 @@ chain:
   - { part: Arduino Uno, via: Reading }
   - { part: Moisture level }
 stack: [Arduino Uno, Resistive moisture sensor]
-cover: ../../assets/soil-moisture.jpg
-coverAlt: Wiring diagram of an Arduino Uno connected to a soil moisture probe
-photos:
-  - src: ../../assets/soil-moisture.jpg
-    alt: Wiring diagram of an Arduino Uno connected to a soil moisture probe
-    caption: How the probe connects to the Arduino.
+captions:
+  1-wiring.jpg: How the probe connects to the Arduino.
 links:
   - { label: View the code on GitHub, href: "https://github.com/DpesRB/Soil-Moisture-Sensor" }
 ---

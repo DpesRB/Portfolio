@@ -3,11 +3,16 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NepalBoard from '../components/NepalBoard.astro';
+import { photosFor } from '../data/photos';
+import { existsSync, readdirSync } from 'node:fs';
 import Chain from '../components/Chain.astro';
 import { person, social, skills, jobs, education, certificates, digitalWorks } from '../data/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const main = projects.slice(0, 5);
+const main = projects.slice(0, 5).map((p) => ({ ...p, cover: photosFor(p.id)[0] }));
+// A scan named after the certificate's id, such as internship.jpg, adds a "View certificate" link
+const scans = existsSync('public/certificates') ? readdirSync('public/certificates') : [];
+const scanFor = (id: string) => scans.find((f) => f.replace(/\.[^.]+$/, '').toLowerCase() === id);
 const earlier = projects.slice(5);
 ---
 <Base title="Dipesh Ranabhat, embedded systems engineer" description="Embedded systems engineer in Pokhara, Nepal. Traffic controllers, LoRa remotes, fuel monitoring and custom PCBs, from design to installation.">
@@ -29,10 +34,10 @@ const earlier = projects.slice(5);
   <section id="projects" class="wrap">
     <h2>My works</h2>
     <div class="cards">
-      {main.map(({ id, data }, i) => (
-        <article class:list={['rise', { wide: i === 0 }]}>
-          {data.cover
-            ? <Image class="cover" src={data.cover} alt={data.coverAlt ?? ''} widths={[400, 800, 1200]} sizes="(max-width: 760px) 90vw, 620px" />
+      {main.map(({ id, data, cover }, i) => (
+        <article class:list={['rise', { wide: i === 0, photo: cover }]}>
+          {cover
+            ? <Image class="cover" src={cover.src} alt={data.captions[cover.name] ?? data.title} widths={[400, 800, 1200]} sizes="(max-width: 760px) 90vw, 620px" />
             : <Chain chain={data.chain} row={i === 0} />}
           <div class="title">
             <h3>{data.title}</h3>
@@ -98,10 +103,10 @@ const earlier = projects.slice(5);
   <section id="certificates" class="wrap">
     <h2>Certificates and awards</h2>
     <ul class="certs">
-      {certificates.map((c) => (
+      {certificates.filter((c) => !c.scanOnly || scanFor(c.id)).map((c) => (
         <li class="rise">
           <div><h3>{c.title}</h3><p class="meta">{c.issuer}, {c.date}</p></div>
-          {c.file ? <a href={c.file}>View certificate</a> : c.link && <a href={c.link}>{c.linkLabel}</a>}
+          {scanFor(c.id) ? <a href={`/certificates/${scanFor(c.id)}`}>View certificate</a> : c.link && <a href={c.link}>{c.linkLabel}</a>}
         </li>
       ))}
     </ul>
@@ -239,9 +244,10 @@ const earlier = projects.slice(5);
   @media (hover: hover) and (min-width: 760px) {
     article { height: 390px; }
     article.wide { height: 290px; }
+    article.wide.photo { height: 460px; }
     article :global(.cover) { height: 100%; }
     .title { position: absolute; inset: auto 0 0; padding: 70px 28px 24px !important; background: linear-gradient(transparent, #000000e6 60%); }
-    .wide .title { background: none; }
+    .wide:not(.photo) .title { background: none; }
     .layer { position: absolute; inset: 0; padding: 0 12%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(#000000b3, var(--accent)), #000000a6; backdrop-filter: blur(5px); translate: 0 101%; transition: translate 0.5s; }
     .layer h3 { display: block; font-size: 26px; }
     .layer p { color: #fff; }

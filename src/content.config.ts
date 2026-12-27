@@ -4,8 +4,7 @@ import { z } from 'astro/zod';
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),
-  schema: ({ image }) =>
-    z.object({
+  schema: z.object({
       title: z.string(),
       summary: z.string(),
       order: z.number(),
@@ -15,9 +14,8 @@ const projects = defineCollection({
       // The signal path, drawn as a diagram. "via" is the link to the next part.
       chain: z.array(z.object({ part: z.string(), via: z.string().optional() })),
       stack: z.array(z.string()),
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
-      photos: z.array(z.object({ src: image(), alt: z.string(), caption: z.string() })).default([]),
+      // Optional text under a photo, by file name. Photos live in src/assets/projects/<project>/
+      captions: z.record(z.string(), z.string()).default({}),
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     }),
 });

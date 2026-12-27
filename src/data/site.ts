@@ -112,10 +112,11 @@ export const education = [
   },
 ];
 
-// To show a scan: put the file in public/certificates and set
-// file: '/certificates/your-file.jpg'
-export const certificates: { title: string; issuer: string; date: string; link?: string; linkLabel?: string; file?: string }[] = [
+// To show a scan, upload it to public/certificates named after the id below,
+// for example internship.jpg or degree.pdf. The link then appears by itself.
+export const certificates: { id: string; title: string; issuer: string; date: string; link?: string; linkLabel?: string; scanOnly?: boolean }[] = [
   {
+    id: 'scholarship',
     title: 'Full-tuition merit scholarship, four years',
     issuer: 'Gandaki University',
     date: 'April 2022',
@@ -123,13 +124,14 @@ export const certificates: { title: string; issuer: string; date: string; link?:
     linkLabel: 'Read the notice',
   },
   {
+    id: 'workshop',
     title: 'IoT Product and App Development workshop',
     issuer: 'Yarsa Tech',
     date: 'June 2025',
     link: 'https://yarsa.tech/workshops/2025/gu-iot-1',
     linkLabel: 'About the workshop',
   },
-  { title: 'Internship completion', issuer: 'Shanti Engineering', date: 'March 2026' },
-  // After the convocation:
-  // { title: 'Bachelor of Information Technology', issuer: 'Gandaki University', date: 'December 2026', file: '/certificates/degree.jpg' },
+  { id: 'internship', title: 'Internship completion', issuer: 'Shanti Engineering', date: 'March 2026', link: 'https://lnkd.in/p/g2Mvms4g', linkLabel: 'See the post on LinkedIn' },
+  // Appears once degree.jpg (or .pdf) is uploaded
+  { id: 'degree', title: 'Bachelor of Information Technology', issuer: 'Gandaki University', date: 'December 2026', scanOnly: true },
 ];

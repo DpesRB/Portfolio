@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { photosFor } from '../../data/photos';
 import Chain from '../../components/Chain.astro';
 
 export async function getStaticPaths() {
@@ -10,6 +11,7 @@ export async function getStaticPaths() {
 }
 const { project, next } = Astro.props;
 const { data } = project;
+const photos = photosFor(project.id);
 const { Content } = await render(project);
 ---
 <Base title={`${data.title}, Dipesh Ranabhat`} description={data.summary}>
@@ -33,12 +35,12 @@ const { Content } = await render(project);
       {data.links.map((l) => <p><a href={l.href}>{l.label}</a></p>)}
     </aside>
   </div>
-  {data.photos.length > 0 && (
+  {photos.length > 0 && (
     <div class="wrap photos">
-      {data.photos.map((p) => (
+      {photos.map((p, i) => (
         <figure>
-          <Image src={p.src} alt={p.alt} widths={[400, 800, 1200]} sizes="(max-width: 760px) 100vw, 580px" />
-          <figcaption>{p.caption}</figcaption>
+          <Image src={p.src} alt={data.captions[p.name] ?? `${data.title}, photo ${i + 1}`} widths={[400, 800, 1200]} sizes="(max-width: 760px) 100vw, 580px" />
+          {data.captions[p.name] && <figcaption>{data.captions[p.name]}</figcaption>}
         </figure>
       ))}
     </div>
@@ -62,13 +64,13 @@ const { Content } = await render(project);
   dl { margin: 0; }
   dt { color: var(--accent-text); }
   dd { margin: 0 0 18px; font-weight: 600; }
-  .photos { display: grid; gap: 32px; align-items: start; }
-  figure { margin: 0; }
-  figure img { max-height: 680px; width: auto; border-radius: var(--round); }
+  .photos { columns: 1; column-gap: 28px; }
+  figure { margin: 0 0 28px; break-inside: avoid; }
+  figure img { width: auto; max-height: 640px; border-radius: var(--round); }
   figcaption { margin-top: 12px; color: var(--soft); max-width: 44ch; }
   .next { padding-block: 60px; }
   @media (min-width: 760px) {
     .body { grid-template-columns: 2fr 1fr; gap: 64px; }
-    .photos { grid-template-columns: auto 1fr; }
+    .photos { columns: 2; }
   }
 </style>

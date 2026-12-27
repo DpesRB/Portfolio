@@ -10,12 +10,8 @@ chain:
   - { part: ESP32 with Tasmota, via: Isolating relay }
   - { part: AC lamp }
 stack: [ESP32, Tasmota, MQTT, Flutter, Relay, Custom PCB]
-cover: ../../assets/esmart-switch.jpg
-coverAlt: A phone showing the switch app's Turn OFF button next to the ESP32 relay board
-photos:
-  - src: ../../assets/esmart-switch.jpg
-    alt: A phone showing the switch app's Turn OFF button next to the ESP32 relay board
-    caption: The app connected to the relay board.
+captions:
+  1-app.jpg: The app connected to the relay board.
 links:
   - { label: View the app's code on GitHub, href: "https://github.com/DpesRB/esmart-switch-app" }
   - { label: See the post on LinkedIn, href: "https://lnkd.in/p/gyF84b_f" }
