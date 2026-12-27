@@ -10,6 +10,8 @@ chain:
   - { part: ESP32, via: Relay }
   - { part: Lamp }
 stack: [ESP32, NeuroSky MindWave Mobile 2, Bluetooth, Wi-Fi web page, Relay]
+captions:
+  1-headset.jpeg: The NeuroSky MindWave headset.
 links:
   - { label: See the post on LinkedIn, href: "https://lnkd.in/p/gg4VbKKV" }
 ---

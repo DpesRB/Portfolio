@@ -10,6 +10,8 @@ chain:
   - { part: WT32, via: Internet }
   - { part: Cloud dashboard }
 stack: [WT32, RS485, Modbus, Hydrostatic sensor, Embedded C, Web dashboard]
+captions:
+  1-enclosure.jpeg: Inside the enclosure, with the power supply on the left and the controller board on the right.
 links:
   - { label: Open the dashboard, href: "http://oil.shantiengg.com.np" }
   - { label: See the post on LinkedIn, href: "https://lnkd.in/p/gCv8Q2Cj" }

@@ -16,7 +16,18 @@ const projects = defineCollection({
       stack: z.array(z.string()),
       // Optional text under a photo, by file name. Photos live in src/assets/projects/<project>/
       captions: z.record(z.string(), z.string()).default({}),
-      links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+      // A plain link works too, and gets a label by itself
+      links: z
+        .array(
+          z.union([
+            z.object({ label: z.string(), href: z.string() }),
+            z.string().transform((href) => ({
+              label: /lnkd\.in|linkedin\.com/.test(href) ? 'See the post on LinkedIn' : /github\.com/.test(href) ? 'View the code on GitHub' : 'Open the link',
+              href,
+            })),
+          ]),
+        )
+        .default([]),
     }),
 });
 

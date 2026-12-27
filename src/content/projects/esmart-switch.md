@@ -11,7 +11,8 @@ chain:
   - { part: AC lamp }
 stack: [ESP32, Tasmota, MQTT, Flutter, Relay, Custom PCB]
 captions:
-  1-app.jpg: The app connected to the relay board.
+  1-setup.jpeg: The switch board wired to the test lamp.
+  2-app.jpg: The app connected to the relay board.
 links:
   - { label: View the app's code on GitHub, href: "https://github.com/DpesRB/esmart-switch-app" }
   - { label: See the post on LinkedIn, href: "https://lnkd.in/p/gyF84b_f" }
