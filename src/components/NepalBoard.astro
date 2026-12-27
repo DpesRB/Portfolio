@@ -1,0 +1,76 @@
+---
+import { places } from '../data/site';
+const outline = 'M974.1 362.4L978.7 374L972.8 392.1L965.6 404.7L962.6 414L961.7 425.6L963.9 434.6L960.5 444.3L958.3 457.9L960.9 471.7L969 478.7L973.2 487.8L977.9 496.1L979.6 509.5L977 523L971.9 533.7L969.4 543.6L965.1 557.4L957.1 562.6L949.9 557L944.8 549.5L934.6 552L925.7 557.4L915.5 559L898.5 554.9L887.4 555.6L880.6 564.4L870.9 561.9L857.7 558.8L849.7 549.3L847.1 538.6L834.4 542L826.3 548.4L817.8 553.8L808 556.1L797.9 550.6L787.7 545.4L780 540.5L769.4 535L760.5 533L750.7 531.6L741.4 531.2L729.1 525.3L718.5 525.8L708.3 533.9L699.3 531.6L691.7 526.2L689.6 509.5L678.1 497.7L667.5 500.9L657.7 506.1L648 509.9L629.3 509.9L625 497.7L611.5 498.6L603.4 493L597 483.7L588.5 480.1L579.2 477.8L563.5 474L564.3 463.8L565.6 450.4L562.6 440.5L556.3 433.7L522.3 427.4L516.3 419.9L507.9 414.5L499.8 408.4L491.7 417L480.7 417.9L470.9 418.5L473.9 428L448.4 419.9L439.9 416.5L426.8 414.7L415.7 414.7L413.6 424.4L408.5 431.9L398.7 429.2L390.2 419.9L371.6 418.3L358.4 413.3L341 411.3L335.9 393.2L332.5 384.6L314.2 387.3L304.1 388.5L293.4 380.5L284.1 375.8L270.1 364L260.7 358.4L249.3 355L241.2 362L231.9 361.8L223 355.9L215.7 348.6L206.8 346.2L190.3 334.9L185.6 326.3L176.7 321.5L167.8 324.2L161 310.2L156.7 298.4L139.7 291.6L131.7 285.3L121.1 283.1L112.6 276.5L104.1 270.2L95.2 265.2L87.1 258.9L79.4 252.7L74.8 266.5L66.7 261.1L55.2 259.8L50.6 251.4L43.8 245.5L33.6 241.4L25.9 234L20 226.3L22.5 216.6L28.9 206.2L31.9 195.1L42.5 192.8L41.7 183.5L49.3 173.8L45.1 160.7L42.1 151.6L49.7 144.9L54.4 137.2L61.6 128.8L59.5 118.8L59.9 108.2L70.1 103.9L78.6 94.2L82.8 85.4L92.2 80.8L100.7 74.1L107 65.5L116.8 56.6L120.6 47.6L132.9 49.4L139.3 59.8L144.4 72L157.1 75.2L162.7 68L165.6 59.1L175.8 54.8L178.4 46L177.9 35.6L180.1 25.7L189 30.2L197.5 25.2L206.8 20L223.8 27.2L234 26.1L242.9 27.9L252.3 31.1L262.9 31.5L262 41.5L268.8 49.9L267.1 59.1L270.5 68L282.4 70.4L292.2 74.5L302.4 78.6L314.2 84.9L325.3 97.4L332.5 103L341 110.7L348.6 117.3L358.4 117.5L367.3 120.9L374.1 126.8L385.1 126.3L393.2 130.4L400.9 137.2L401.3 146.4L411.9 148L415.7 157.1L420.8 165.2L428.5 172.9L431 182.9L439.1 188.1L448.4 186.5L455.2 178.6L469.2 175.8L478.1 171.1L488.3 173.4L498.9 175.4L506.6 182.2L504.5 193L508.7 202.1L512.5 217.7L521.9 226.7L531.2 229L538 236.7L541.4 245.5L550.7 248.2L559.7 250.3L567.3 255.5L574.9 264.1L582.6 270.6L591.9 270.8L600.8 266.8L608.5 260.7L619.1 262.2L624.6 272.4L619.5 280.3L616.1 292.8L616.6 303L626.7 303L634.8 307.9L644.6 306.6L653.5 305L662.4 306.4L672.6 306.8L681.5 305.2L690.4 311.1L698.5 318.6L707.8 324.4L711.2 332.8L717.6 344.4L718.5 355L726.9 358.6L736.7 354.1L734.6 344.4L732.5 334.9L742.2 322.9L745.2 331.9L747.3 341.9L756.7 345.9L763.9 352L774.1 355.9L782.6 352L785.1 342.1L787.7 333.3L797.9 332.6L808.9 331.9L811.4 341L823.3 341.9L829.3 349.8L838.6 350.7L849.2 356.1L855.6 364.5L869.6 366.5L878.9 366.7L887.4 369.9L898.1 367L907.4 367L917.2 367.4L927.8 369.5L936.3 362L952.4 357.7L962.2 358.1L971.1 361.8Z';
+// Copper traces from Pokhara to each site, routed with 45 degree corners like a PCB
+const traces = [
+  'M487 315.6H261L208.6 263.4',
+  'M487 315.6V334.7L538.9 386.6',
+  'M487 315.6H576.8L643.8 382.6',
+  'M487 315.6V342.2L419.3 409.9',
+];
+---
+<div class="board">
+  <div class="map">
+    <svg viewBox="0 0 1000 586" aria-hidden="true">
+      <defs>
+        <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7d2542" /><stop offset="0.55" stop-color="#3a1524" /><stop offset="1" stop-color="#b54769" />
+        </linearGradient>
+      </defs>
+      <path class="mask" d={outline} />
+      {traces.map((d) => <path class="trace" d={d} />)}
+      {traces.map((d, i) => <path class="pulse" d={d} pathLength="100" style={`animation-delay:${i * -0.8}s`} />)}
+    </svg>
+    {places.map((p, i) => (
+      <button type="button" class:list={['pad', p.side]} style={`left:${p.x / 10}%;top:${(p.y / 586) * 100}%`} aria-pressed={i === 0 ? 'true' : 'false'} data-i={i}>
+        <span>{p.name}</span>
+      </button>
+    ))}
+  </div>
+  <div class="notes" aria-live="polite">
+    {places.map((p, i) => (
+      <p hidden={i !== 0}><strong>{p.name}.</strong> {p.text} {p.link && <a href={p.link}>See the project</a>}</p>
+    ))}
+  </div>
+</div>
+
+<script>
+  const pads = document.querySelectorAll<HTMLButtonElement>('.pad');
+  const notes = document.querySelectorAll<HTMLElement>('.notes p');
+  pads.forEach((pad, i) =>
+    pad.addEventListener('click', () => {
+      pads.forEach((p, j) => p.setAttribute('aria-pressed', String(i === j)));
+      notes.forEach((n, j) => (n.hidden = i !== j));
+    }),
+  );
+</script>
+
+<style>
+  .map { position: relative; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 50px #b5476980); }
+  .mask { fill: url(#land); stroke: var(--pink-text); stroke-width: 2.5; }
+  .trace { fill: none; stroke: #ffd70066; stroke-width: 4; stroke-linejoin: round; }
+  .pulse { fill: none; stroke: var(--gold); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 9 200; stroke-dashoffset: 9; animation: pulse 3.2s linear infinite; }
+  @keyframes pulse { to { stroke-dashoffset: -100; } }
+  .pad { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+  .pad::before { content: ''; position: absolute; inset: 13px; border-radius: 50%; border: 4px solid var(--gold); background: #000; transition: inset 0.3s, box-shadow 0.3s; }
+  .pad:hover::before { inset: 10px; }
+  .pad[aria-pressed='true']::before { inset: 9px; background: var(--gold); box-shadow: 0 0 0 7px #ffd70040, 0 0 30px var(--gold); }
+  .pad span { position: absolute; font-size: 15px; font-weight: 700; white-space: nowrap; line-height: 1; text-shadow: 0 1px 6px #000, 0 0 3px #000; }
+  .pad[aria-pressed='true'] span { color: var(--gold); }
+  .top span { bottom: 44px; left: 50%; translate: -50%; }
+  .bottom span { top: 44px; left: 50%; translate: -50%; }
+  .left span { right: 44px; top: 50%; translate: 0 -50%; }
+  .right span { left: 44px; top: 50%; translate: 0 -50%; }
+  .notes { min-height: 5.2em; margin-top: 24px; max-width: 36rem; color: var(--soft); }
+  .notes p { margin: 0; }
+  .notes strong { color: var(--gold); }
+  @media (max-width: 600px) {
+    .pad { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+    .pad::before { inset: 11px; border-width: 3px; }
+    .pad[aria-pressed='true']::before { inset: 9px; box-shadow: 0 0 0 4px #ffd70040, 0 0 16px var(--gold); }
+    .pad span { font-size: 12px; }
+    .top span { bottom: 30px; } .bottom span { top: 30px; }
+    .left span { right: 29px; } .right span { left: 29px; }
+  }
+</style>

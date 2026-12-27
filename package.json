@@ -1,0 +1,19 @@
+{
+  "name": "portfolio",
+  "version": "2.0.0",
+  "description": "Portfolio of Dipesh Ranabhat",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^6.0.0",
+    "astro": "^7.5.3"
+  },
+  "private": true,
+  "type": "module"
+}

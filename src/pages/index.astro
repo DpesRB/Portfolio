@@ -1,0 +1,219 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NepalBoard from '../components/NepalBoard.astro';
+import Chain from '../components/Chain.astro';
+import { person, social, skills, jobs, education, certificates } from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const main = projects.slice(0, 5);
+const earlier = projects.slice(5);
+---
+<Base title="Dipesh Ranabhat, embedded systems engineer" description="Embedded systems engineer in Pokhara, Nepal. Traffic controllers, LoRa remotes, fuel monitoring and custom PCBs, from design to installation.">
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <p class="role">Embedded systems engineer</p>
+        <h1>Hey there, I'm <span>Dipesh</span> from Pokhara, Nepal</h1>
+        <p>I design the circuit board, write the firmware, and wire the finished device up on site. Tap a city to see what I built there.</p>
+        <div class="actions">
+          <a class="button" href="#projects">See projects</a>
+          <a class="button quiet" href={person.cv} download>Download CV</a>
+        </div>
+      </div>
+      <NepalBoard />
+    </div>
+  </section>
+
+  <section id="projects" class="wrap">
+    <h2>My works</h2>
+    <div class="cards">
+      {main.map(({ id, data }, i) => (
+        <article class:list={['rise', { wide: i === 0 }]}>
+          {data.cover
+            ? <Image class="cover" src={data.cover} alt={data.coverAlt ?? ''} widths={[400, 800, 1200]} sizes="(max-width: 760px) 90vw, 620px" />
+            : <Chain chain={data.chain} row={i === 0} />}
+          <div class="title">
+            <h3>{data.title}</h3>
+            <p>{data.result}</p>
+          </div>
+          <div class="layer">
+            <h3>{data.title}</h3>
+            <p>{data.summary}</p>
+            <a href={`/projects/${id}/`} aria-label={`Click for more about ${data.title}`}>Click for more</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    {earlier.map(({ id, data }) => (
+      <p class="earlier">From my university days: <a href={`/projects/${id}/`}>{data.title}</a></p>
+    ))}
+  </section>
+
+  <section class="wrap">
+    <h2>Skills</h2>
+    <div class="groups">
+      {skills.map((s) => (
+        <div class="rise">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d={s.icon} /></svg>
+          <h3>{s.group}</h3>
+          <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="experience" class="wrap split">
+    {[['Experience', jobs], ['Education and volunteering', education]].map(([title, list]) => (
+      <div>
+        <h2>{title}</h2>
+        {(list as typeof jobs).map((j) => (
+          <div class="entry rise">
+            <h3>{j.role}</h3>
+            <p class="meta">{j.org}<br />{j.period}</p>
+            <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    ))}
+  </section>
+
+  <section id="certificates" class="wrap">
+    <h2>Certificates and awards</h2>
+    <ul class="certs">
+      {certificates.map((c) => (
+        <li class="rise">
+          <div><h3>{c.title}</h3><p class="meta">{c.issuer}, {c.date}</p></div>
+          {c.file ? <a href={c.file}>View certificate</a> : c.link && <a href={c.link}>{c.linkLabel}</a>}
+        </li>
+      ))}
+    </ul>
+    <p class="hobbies">Away from the workbench I play guitar and sing, host events, go trekking, and play football, table tennis and cricket.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div>
+        <h2>Contact</h2>
+        <p>Have a project, a job or a question? Send me a message here, or reach me directly.</p>
+        <p><a href={`mailto:${person.email}`}>{person.email}</a><br /><a href={`tel:${person.phone.replace(' ', '')}`}>{person.phone}</a></p>
+        <p class="social">{social.map((s) => <a href={s.href}>{s.label}</a>)}</p>
+      </div>
+      <form id="contact-form" action={person.formUrl} method="post">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="Name" autocomplete="name" required />
+        <label for="f-email">Your email</label>
+        <input id="f-email" name="Email" type="email" autocomplete="email" required />
+        <label for="f-message">Message</label>
+        <textarea id="f-message" name="Message" rows="5" required></textarea>
+        <button class="button" type="submit">Send message</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+  const status = document.querySelector<HTMLElement>('#form-status')!;
+  const button = form.querySelector('button')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      status.textContent = 'Message sent. Thank you!';
+    } catch {
+      status.textContent = 'The message was not sent. Check your connection and try again, or email me instead.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  section { padding-block: 70px; }
+  .hero { min-height: calc(100svh - 72px); display: grid; align-items: center; padding-block: 24px 48px; background: radial-gradient(60% 70% at 75% 45%, #3b1322, transparent); }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  .hero h1 span { color: var(--gold); }
+  .role { margin: 0 0 16px; font-size: clamp(18px, 2vw, 26px); }
+  .intro > p:not(.role) { font-size: 18px; color: var(--soft); max-width: 44ch; margin: 24px 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .cards { display: grid; gap: 32px; margin-top: 44px; }
+  article { position: relative; overflow: hidden; border-radius: var(--round); background: radial-gradient(120% 120% at 100% 0, #48192b, var(--panel) 60%); }
+  article :global(.cover) { width: 100%; height: 250px; object-fit: cover; transition: transform 0.6s; }
+  .title { padding: 0 28px; }
+  :global(.cover) + .title { padding-top: 22px; }
+  .title h3 { font-size: 24px; }
+  .title p { margin: 8px 0 0; color: var(--gold); font-weight: 600; }
+  .layer { padding: 0 28px 28px; }
+  .layer h3 { display: none; }
+  .layer p { margin: 12px 0 18px; color: var(--soft); }
+  .layer a { display: inline-block; padding: 11px 24px; border-radius: 99px; background: #fff; color: #a03357; font-weight: 700; text-decoration: none; }
+  .layer a::after { content: ''; position: absolute; inset: 0; }
+  .earlier { margin: 32px 0 0; color: var(--soft); }
+
+  .groups { display: grid; gap: 28px; margin-top: 44px; }
+  .groups > div { background: var(--panel-2); padding: 34px 30px; border-radius: var(--round); transition: background 0.5s, translate 0.5s; }
+  .groups > div:hover { background: var(--pink); translate: 0 -10px; }
+  .groups svg { width: 52px; fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 20px; transition: stroke 0.5s; }
+  .groups > div:hover svg { stroke: #fff; }
+  .groups h3 { font-size: 22px; }
+  .groups ul { list-style: none; padding: 0; margin: 14px 0 0; }
+  .groups li { padding: 5px 0; }
+
+  .split { display: grid; gap: 64px; }
+  .split h2 { font-size: clamp(30px, 3.4vw, 44px); }
+  .entry { position: relative; margin-top: 36px; padding-left: 32px; border-left: 3px solid var(--pink); }
+  .entry::before { content: ''; position: absolute; left: -10px; top: 4px; width: 17px; height: 17px; border-radius: 50%; background: #000; border: 4px solid var(--gold); }
+  .meta { color: var(--pink-text); margin: 6px 0 0; }
+  .entry ul { margin: 10px 0 0; padding-left: 1.1em; color: var(--soft); }
+
+  .certs { display: grid; gap: 24px; list-style: none; padding: 0; margin: 44px 0 0; }
+  .certs li { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 28px; border-radius: var(--round); background: var(--panel); border-top: 4px solid var(--gold); transition: translate 0.4s, background 0.4s; }
+  .certs li:hover { translate: 0 -8px; background: var(--panel-2); }
+  .hobbies { margin: 44px 0 0; color: var(--soft); }
+
+  .contact { background: radial-gradient(60% 90% at 15% 60%, #3b1322, transparent); }
+  .contact .wrap { display: grid; gap: 48px; }
+  .social { display: flex; flex-wrap: wrap; gap: 10px; }
+  .social a { padding: 9px 18px; border-radius: 99px; background: var(--panel-2); color: #fff; text-decoration: none; font-weight: 500; transition: background 0.3s, translate 0.3s; }
+  .social a:hover { background: var(--pink); translate: 0 -4px; }
+  form { display: grid; gap: 6px; justify-items: start; }
+  label { font-weight: 600; }
+  input, textarea { width: 100%; margin-bottom: 14px; padding: 15px; border: 2px solid #747474; border-radius: 8px; background: var(--panel-2); color: #fff; font: inherit; }
+  input:focus, textarea:focus { border-color: var(--gold); outline: none; }
+  textarea { resize: vertical; }
+  button:disabled { opacity: 0.6; }
+  #form-status { margin: 8px 0 0; min-height: 1.6em; color: var(--gold); }
+
+  @media (min-width: 640px) { .groups { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 760px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+    .wide { grid-column: 1 / -1; }
+    .split, .contact .wrap { grid-template-columns: 1fr 1fr; }
+    .certs { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1000px) {
+    .hero .wrap { grid-template-columns: 5fr 6fr; }
+    .groups { grid-template-columns: repeat(4, 1fr); }
+  }
+  /* With a mouse, the pink layer slides up over the card like on the first site */
+  @media (hover: hover) and (min-width: 760px) {
+    article { height: 390px; }
+    article.wide { height: 290px; }
+    article :global(.cover) { height: 100%; }
+    .title { position: absolute; inset: auto 0 0; padding: 70px 28px 24px !important; background: linear-gradient(transparent, #000000e6 60%); }
+    .wide .title { background: none; }
+    .layer { position: absolute; inset: 0; padding: 0 12%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(#000000b3, var(--pink)), #000000a6; backdrop-filter: blur(5px); translate: 0 101%; transition: translate 0.5s; }
+    .layer h3 { display: block; font-size: 26px; }
+    .layer p { color: #fff; }
+    article:hover .layer, article:focus-within .layer { translate: 0 0; }
+    article:hover :global(.cover) { transform: scale(1.1); }
+  }
+</style>

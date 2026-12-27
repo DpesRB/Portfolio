@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Chain from '../../components/Chain.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({ params: { id: project.id }, props: { project, next: all[(i + 1) % all.length] } }));
+}
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+<Base title={`${data.title}, Dipesh Ranabhat`} description={data.summary}>
+  <div class="top">
+    <div class="wrap">
+      <a href="/#projects">All projects</a>
+      <h1>{data.title}</h1>
+      <p>{data.summary}</p>
+    </div>
+  </div>
+  <div class="wrap"><div class="diagram"><Chain chain={data.chain} row /></div></div>
+  <div class="wrap body">
+    <div class="prose"><Content /></div>
+    <aside>
+      <dl>
+        <dt>Result</dt><dd>{data.result}</dd>
+        <dt>Where</dt><dd>{data.place}</dd>
+        <dt>When</dt><dd>{data.date}</dd>
+        <dt>Built with</dt><dd>{data.stack.join(', ')}</dd>
+      </dl>
+      {data.links.map((l) => <p><a href={l.href}>{l.label}</a></p>)}
+    </aside>
+  </div>
+  {data.photos.length > 0 && (
+    <div class="wrap photos">
+      {data.photos.map((p) => (
+        <figure>
+          <Image src={p.src} alt={p.alt} widths={[400, 800, 1200]} sizes="(max-width: 760px) 100vw, 580px" />
+          <figcaption>{p.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
+  <div class="wrap next"><a class="button" href={`/projects/${next.id}/`}>Next: {next.data.title}</a></div>
+</Base>
+
+<style>
+  .top { padding-block: 40px 40px; background: radial-gradient(60% 120% at 80% 30%, #3b1322, transparent); }
+  .top h1 { margin-top: 20px; max-width: 22ch; font-size: clamp(34px, 4.8vw, 64px); }
+  .top p { font-size: 19px; color: var(--soft); margin: 22px 0 0; }
+  .diagram { border-radius: var(--round); background: radial-gradient(120% 160% at 100% 0, #48192b, var(--panel) 60%); }
+  .body { display: grid; gap: 40px; padding-block: 60px; }
+  .prose { color: #d6d6d6; }
+  .prose :global(h2) { font-size: 30px; margin-top: 40px; color: #fff; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(li) { margin: 8px 0; }
+  .prose :global(li)::marker { color: var(--gold); }
+  .prose :global(ul) { padding-left: 1.2em; }
+  aside { align-self: start; padding: 30px; border-radius: var(--round); background: var(--panel); border-top: 4px solid var(--gold); }
+  dl { margin: 0; }
+  dt { color: var(--pink-text); }
+  dd { margin: 0 0 18px; font-weight: 600; }
+  .photos { display: grid; gap: 32px; align-items: start; }
+  figure { margin: 0; }
+  figure img { max-height: 680px; width: auto; border-radius: var(--round); }
+  figcaption { margin-top: 12px; color: var(--soft); max-width: 44ch; }
+  .next { padding-block: 60px; }
+  @media (min-width: 760px) {
+    .body { grid-template-columns: 2fr 1fr; gap: 64px; }
+    .photos { grid-template-columns: auto 1fr; }
+  }
+</style>
