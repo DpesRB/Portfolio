@@ -10,7 +10,7 @@ chain:
   - { part: STM32 server, via: 4G }
   - { part: Department of Roads server }
 stack: [STM32, WT32, Embedded C, Ethernet, 4G module, Custom PCB]
-links: []
+links: [https://lnkd.in/p/gjMvS3zT]
 ---
 
 ## The job
