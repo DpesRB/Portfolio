@@ -1,10 +1,10 @@
-/* Black, pink and gold, carried over from the first version of the site */
+/* Black, blue and gold. Change --accent and --accent-text to try another colour */
 :root {
   --bg: #000;
   --panel: #191919;
   --panel-2: #262626;
-  --pink: #b54769;
-  --pink-text: #ee7d9f;
+  --accent: #2563eb;
+  --accent-text: #86b4ff;
   --gold: #ffd700;
   --text: #fff;
   --soft: #b9b9b9;
@@ -19,7 +19,7 @@ h1 { font-size: clamp(38px, 5.4vw, 76px); font-weight: 800; line-height: 1.05; l
 h2 { font-size: clamp(36px, 4.6vw, 60px); font-weight: 700; letter-spacing: -0.02em; }
 h3 { font-size: 21px; font-weight: 700; }
 p { max-width: 62ch; }
-a { color: var(--pink-text); text-underline-offset: 4px; }
+a { color: var(--accent-text); text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 img { display: block; max-width: 100%; height: auto; }
 .skip { position: absolute; left: -999px; }
@@ -30,16 +30,16 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 header img { width: 62px; mix-blend-mode: screen; }
 nav { display: flex; gap: clamp(14px, 3vw, 40px); }
 nav a { position: relative; color: #fff; text-decoration: none; font-weight: 500; padding-block: 10px; }
-nav a::after { content: ''; position: absolute; left: 0; bottom: 4px; width: 0; height: 3px; background: var(--pink); transition: width 0.4s; }
+nav a::after { content: ''; position: absolute; left: 0; bottom: 4px; width: 0; height: 3px; background: var(--accent); transition: width 0.4s; }
 nav a:hover::after, nav a:focus-visible::after { width: 100%; }
 
 footer { background: var(--panel); color: var(--soft); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-block: 28px; }
 
-.button { display: inline-block; padding: 14px 32px; border: 2px solid var(--pink); border-radius: 8px; background: var(--pink); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s; }
+.button { display: inline-block; padding: 14px 32px; border: 2px solid var(--accent); border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s; }
 .button:hover { background: var(--gold); border-color: var(--gold); color: #000; transform: translateY(-3px); }
 .button.quiet { background: none; }
-.button.quiet:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+.button.quiet:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 @media (max-width: 560px) { nav { font-size: 13px; gap: 12px; } header img { width: 44px; } header .wrap { gap: 8px; } }
 
